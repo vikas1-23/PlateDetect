@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlateDetect - Analysis Gallery</title>
+  <!-- Link to the external stylesheet -->
+   <link rel="stylesheet"
+      href="{{ url_for('static', filename='gallery.css') }}">
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header>
+    <div class="logo-container">
+      <div class="logo-icon">🚗</div>
+      <div class="logo-text">Plate<span>Detect</span></div>
+    </div>
+     </header>
+
+  <!-- Page Title -->
+  <h1 class="page-title">ANALYSIS GALLERY: REAL-TIME DETECTION SAMPLES</h1>
+
+  <!-- Sort Bar and Search Input (Filters from the left corner are removed) -->
+   
+
+     
+  <!-- Main Grid (Responsive 3-Column Layout) -->
+  <main class="gallery-grid">
+
+    <!-- Card 1 (Blue Glow) -->
+    <div class="card blue">
+      <div class="image-wrapper">
+         
+        <img src="{{ url_for('static', filename='image1.jpg') }}"
+       alt="Vehicle">
+      </div>
+       
+    </div>
+
+    <!-- Card 2 (Blue Glow) -->
+    <div class="card blue">
+      <div class="image-wrapper">
+        
+        <img src="{{ url_for('static', filename='image2.jpg') }}"
+       alt="Vehicle">
+      </div>
+      
+    </div>
+
+    <!-- Card 3 (Green Glow) -->
+    <div class="card green">
+      <div class="image-wrapper">
+        
+         <img src="{{ url_for('static', filename='image4.jpg') }}"
+         alt="Vehicle">
+      </div>
+       
+    </div>
+
+    <!-- Card 4 (Blue Glow) -->
+    <div class="card blue">
+      <div class="image-wrapper">
+         
+        <img src="{{ url_for('static', filename='image5.jpg') }}"
+       alt="Vehicle">
+      </div>
+       
+    </div>
+
+    <!-- Card 5 (Blue Glow) -->
+    <div class="card blue">
+      <div class="image-wrapper">
+         
+         <img src="{{ url_for('static', filename='image6.jpg') }}"
+         alt="Vehicle">
+      </div>
+       
+    </div>
+
+    <!-- Card 6 (Blue Glow) -->
+    <div class="card blue">
+      <div class="image-wrapper">
+         
+         <img src="{{ url_for('static', filename='image8.jpg') }}"
+         alt="Vehicle">
+      </div>
+       
+    </div>
+
+  </main>
+
+</body>
+</html>

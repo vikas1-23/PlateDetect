@@ -1,0 +1,249 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlateDetect - About Us</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- About Page CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='about-page.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-car"></i>
+            </div>
+
+            <span>Plate<span class="blue">Detect</span></span>
+        </div>
+
+        <!-- Navigation Links -->
+        
+    </header>
+
+    <!-- About Hero Section -->
+    <section class="about-hero">
+
+        <div class="hero-content">
+
+            <div class="section-label">
+                <span></span>
+                <p>ABOUT US</p>
+            </div>
+
+            <h1>WE ARE <span>PLATEDETECT</span></h1>
+
+            <h2>
+                Building a safer tomorrow with<br>
+                smarter number plate verification.
+            </h2>
+
+            <p class="description">
+                PlateDetect is a vehicle number plate authenticity
+                detection platform that uses image analysis and
+                ethical hacking techniques to help identify fake
+                or tampered vehicle number plates.
+            </p>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='car2.png') }}" alt="Vehicle">
+
+            <div class="detection-box">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Our Story Section -->
+    <section class="story">
+
+        <div class="story-content">
+
+            <div class="section-label">
+                <span></span>
+                <p>OUR STORY</p>
+            </div>
+
+            <h2>
+                From a Simple Idea to a
+                <span>Safer Road Network</span>
+            </h2>
+
+            <p>
+                We noticed that fake and tampered number plates
+                can contribute to illegal activities, traffic
+                violations and security risks.
+            </p>
+
+            <p>
+                That's when we decided to create PlateDetect —
+                a smart, reliable and easy-to-use solution that
+                helps users examine vehicle number plates using
+                image analysis and appropriate verification methods.
+            </p>
+
+        </div>
+
+        <div class="process">
+
+            <div class="car-card">
+                <i class="fa-solid fa-car"></i>
+
+                <div class="plate">MH 12 AB 3456</div>
+            </div>
+
+            <div class="process-list">
+
+                <div class="process-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <div>
+                        <h3>SCAN</h3>
+                        <p>Capture image<br>of number plate</p>
+                    </div>
+                </div>
+
+                <div class="process-box">
+                    <i class="fa-solid fa-microchip"></i>
+
+                    <div>
+                        <h3>ANALYZE</h3>
+                        <p>Check for possible<br>tampering signs</p>
+                    </div>
+                </div>
+
+                <div class="process-box">
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <div>
+                        <h3>RESULT</h3>
+                        <p>View the<br>analysis result</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why">
+
+        <div class="section-label center">
+            <span></span>
+            <p>WHY CHOOSE US</p>
+        </div>
+
+        <h2>
+            What Makes <span>PlateDetect</span> Different?
+        </h2>
+
+        <div class="features">
+
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-crosshairs"></i>
+                </div>
+
+                <h3>Advanced Technology</h3>
+
+                <p>
+                    Uses image analysis to help examine
+                    vehicle number plates.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <h3>Reliable &amp; Secure</h3>
+
+                <p>
+                    Supports the identification of possible
+                    number plate irregularities.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+
+                <h3>Fast &amp; Easy</h3>
+
+                <p>
+                    Provides a simple interface for
+                    submitting images for analysis.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <h3>For Everyone</h3>
+
+                <p>
+                    Designed to support learning and
+                    vehicle number plate examination.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Our Mission Section -->
+    <section class="mission">
+
+        <div class="mission-icon">
+            <i class="fa-solid fa-bullseye"></i>
+        </div>
+
+        <div class="mission-title">
+            <p>OUR MISSION</p>
+
+            <h2>
+                Safer Roads,<br>
+                <span>Stronger Communities</span>
+            </h2>
+        </div>
+
+        <div class="mission-text">
+            <p>
+                Our mission is to help promote safer roads by
+                supporting the examination of vehicle number
+                plates for possible fraud or misuse. We aim to
+                use responsible and ethical technology to help
+                build a more secure and trustworthy transportation
+                system.
+            </p>
+        </div>
+
+    </section>
+
+</body>
+</html>
+ 

@@ -1,0 +1,36 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlateDetect - Upload History</title>
+</head>
+<body>
+    <h1>Vehicle Upload History</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <p><a href="{{ url_for('main') }}">Back to Main Page</a></p>
+
+    {% for record in records %}
+        <div>
+            <img
+                src="{{ url_for('uploaded_image', filename=record.image_filename) }}"
+                alt="Uploaded vehicle"
+                width="300">
+
+            <p>Upload ID: {{ record.id }}</p>
+            <p>Status: {{ record.result }}</p>
+            <p>Uploaded: {{ record.created_at }}</p>
+        </div>
+        <hr>
+    {% else %}
+        <p>No vehicle images uploaded yet.</p>
+    {% endfor %}
+</body>
+</html>

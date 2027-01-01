@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlateDetect - Network Scanner</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: Arial, sans-serif;
+            background: #0b0f19;
+            color: #f4f6fb;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: #151c2b;
+            border: 1px solid #293246;
+            border-radius: 14px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        h1 {
+            margin-top: 0;
+            color: #69a7ff;
+        }
+
+        p {
+            color: #c4ccda;
+            line-height: 1.6;
+        }
+
+        label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #0b0f19;
+            border: 1px solid #46516a;
+            border-radius: 7px;
+            color: white;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 7px;
+            background: #3478f6;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #2464d8;
+        }
+
+        .error {
+            padding: 12px;
+            border-radius: 7px;
+            background: #49232a;
+            color: #ffd7dc;
+            margin: 15px 0;
+        }
+
+        .summary {
+            color: #8ce3b0;
+            font-weight: bold;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #30394b;
+        }
+
+        th {
+            color: #91baff;
+        }
+
+        a {
+            color: #8ab7ff;
+        }
+
+        .note {
+            font-size: 13px;
+            color: #aeb8c9;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="card">
+        <h1>PlateDetect Network Scanner</h1>
+
+        <p>
+            Discover devices that respond to ping on a private network
+            you own or have permission to test.
+        </p>
+
+        <form method="POST" action="{{ url_for('network_scanner') }}">
+            <label for="network">Private IPv4 network range</label>
+
+            <input
+                type="text"
+                id="network"
+                name="network"
+                placeholder="Example: 192.168.1.0/24"
+                value="{{ network }}"
+                required
+            >
+
+            <button type="submit">Scan Network</button>
+        </form>
+
+        <p class="note">
+            Limited to 256 addresses per scan. Only responding devices
+            are listed. Results depend on firewall and network settings.
+        </p>
+
+        {% if error %}
+            <div class="error">{{ error }}</div>
+        {% endif %}
+    </div>
+
+    {% if results %}
+    <div class="card">
+        <h2>Scan Results</h2>
+
+        <p class="summary">
+            {{ results|length }} device(s) responded to ping.
+        </p>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>IP Address</th>
+                        <th>Response Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for device in results %}
+                    <tr>
+                        <td>{{ device.ip }}</td>
+                        <td>{{ device.status }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% elif request.method == 'POST' and not error %}
+    <div class="card">
+        <h2>Scan Results</h2>
+        <p>No devices responded to ping. This doesn't necessarily
+           mean the devices are offline.</p>
+    </div>
+    {% endif %}
+
+    <p><a href="{{ url_for('main') }}">Back to PlateDetect</a></p>
+
+</div>
+</body>
+</html>

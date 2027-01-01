@@ -1,0 +1,99 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlateDetect - Fake Vehicle Number Plate Detection</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Home Page CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='home-page.css') }}">
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header>
+
+        <a href="{{ url_for('home') }}" class="brand-logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Plate<b>Detect</b></span>
+        </a>
+
+        <nav>
+            <ul>
+                <li><a href="{{ url_for('home') }}">Home</a></li>
+                <li><a href="{{ url_for('about') }}">About</a></li>
+                <li><a href="{{ url_for('services') }}">Services</a></li>
+                <li><a href="{{ url_for('features') }}">Features</a></li>
+                <li><a href="{{ url_for('gallery') }}">Gallery</a></li>
+                <li><a href="{{ url_for('login') }}">Login</a></li>
+                <li><a href="{{ url_for('main') }}">Main</a></li>
+                 
+            </ul>
+        </nav>
+
+    </header>
+
+    <!-- Main Hero Section -->
+    <main class="hero">
+
+        <!-- Left Side: Text -->
+        <div class="hero-content">
+
+            <h1 class="hero-title">
+                Fake Vehicle<br>
+                Number Plate<br>
+                <span class="highlight">Detection</span>
+            </h1>
+
+            <p class="hero-description">
+                Use advanced image analysis and ethical hacking techniques
+                to detect fake or tampered vehicle number plates.
+            </p>
+
+            <div class="button-group">
+
+                <input
+                    type="file"
+                    id="plateInput"
+                    name="vehicle_image"
+                    accept="image/*"
+                    aria-label="Choose a vehicle number plate image">
+
+            </div>
+
+        </div>
+
+        <!-- Right Side: Vehicle Image -->
+        <div class="hero-image">
+
+            <img
+                src="{{ url_for('static', filename='car img.png') }}"
+                alt="Vehicle">
+
+        </div>
+
+    </main>
+
+    <!-- Home Page JavaScript -->
+    <script src="{{ url_for('static', filename='home-page.js') }}"></script>
+
+</body>
+
+</html>

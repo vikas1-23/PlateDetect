@@ -1,0 +1,339 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Vehicle | PlateDetect</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0b0f19;
+            color: #f5f7ff;
+            font-family: Arial, sans-serif;
+        }
+
+        .navbar {
+            height: 75px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #111827;
+            border-bottom: 1px solid #263147;
+        }
+
+        .brand {
+            color: white;
+            text-decoration: none;
+            font-size: 23px;
+            font-weight: 800;
+        }
+
+        .brand b {
+            color: #3b82f6;
+        }
+
+        .back-link {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #60a5fa;
+        }
+
+        .page-container {
+            width: 90%;
+            max-width: 600px;
+            margin: 50px auto 30px;
+        }
+
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .tag {
+            display: inline-block;
+            color: #60a5fa;
+            background: #172554;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+        }
+
+        .intro h1 {
+            font-size: 35px;
+            margin: 18px 0 12px;
+        }
+
+        .intro h1 span {
+            color: #3b82f6;
+        }
+
+        .intro p {
+            color: #9ca9bd;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .form-card {
+            background: #121a2a;
+            border: 1px solid #28364d;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.25);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 28px;
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1e293b;
+            border-radius: 12px;
+            font-size: 25px;
+        }
+
+        .card-heading h2 {
+            font-size: 19px;
+            margin-bottom: 6px;
+        }
+
+        .card-heading p {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            background: #0b1120;
+            color: white;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #3b82f6;
+        }
+
+        .form-group input::placeholder {
+            color: #64748b;
+        }
+
+        .form-group small {
+            display: block;
+            margin-top: 8px;
+            color: #8492a7;
+            font-size: 11px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .submit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .flash-message {
+            margin-bottom: 20px;
+            padding: 12px;
+            background: #172554;
+            color: #bfdbfe;
+            border: 1px solid #2563eb;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .privacy-note {
+            text-align: center;
+            margin-top: 22px;
+            color: #94a3b8;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .footer-text {
+            text-align: center;
+            margin-top: 28px;
+            color: #64748b;
+            font-size: 11px;
+        }
+
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 0 5%;
+            }
+
+            .brand {
+                font-size: 19px;
+            }
+
+            .back-link {
+                font-size: 12px;
+            }
+
+            .intro h1 {
+                font-size: 28px;
+            }
+
+            .form-card {
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="{{ url_for('main') }}" class="brand">
+            🛡️ Plate<b>Detect</b>
+        </a>
+
+        <a href="{{ url_for('main') }}" class="back-link">
+            ← Back to Detection
+        </a>
+    </header>
+
+    <main class="page-container">
+
+        <section class="intro">
+            <span class="tag">VEHICLE SECURITY</span>
+
+            <h1>Register <span>Vehicle</span></h1>
+
+            <p>
+                Add vehicle registration details to your PlateDetect
+                database for number plate verification.
+            </p>
+        </section>
+
+        <section class="form-card">
+
+            <div class="card-heading">
+                <div class="icon-box">🚘</div>
+
+                <div>
+                    <h2>Vehicle Information</h2>
+                    <p>Enter the vehicle details below.</p>
+                </div>
+            </div>
+
+            
+
+            <form action="{{ url_for('add_vehicle') }}"
+                  method="POST">
+
+                <div class="form-group">
+                    <label for="plate_number">
+                        Vehicle Number Plate
+                    </label>
+
+                    <input
+                        type="text"
+                        id="plate_number"
+                        name="plate_number"
+                        placeholder="e.g. KA01AB1234"
+                        maxlength="20"
+                        required
+                    >
+
+                    <small>
+                        Enter the vehicle registration number.
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="owner_name">Owner Name</label>
+
+                    <input
+                        type="text"
+                        id="owner_name"
+                        name="owner_name"
+                        placeholder="Enter owner name"
+                        maxlength="100"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Registration Status</label>
+
+                    <select id="status" name="status" required>
+                        <option value="Authorized">
+                            Authorized
+                        </option>
+
+                        <option value="Needs Verification">
+                            Unauthorized(Fake Vehicle)
+                        </option>
+                    </select>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Save Vehicle Details →
+                </button>
+
+            </form>
+
+            <p class="privacy-note">
+                🔒 Details are stored in your project's database.
+            </p>
+
+        </section>
+
+        <p class="footer-text">
+            PlateDetect · Fake Vehicle Number Plate Detection
+        </p>
+
+    </main>
+
+</body>
+</html>
+ 

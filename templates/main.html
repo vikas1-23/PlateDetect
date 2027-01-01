@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlateDetect | Vehicle Security Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='main.css') }}">
+
+    
+        
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <a href="{{ url_for('home') }}" class="brand">
+            <span class="brand-icon">🛡</span>
+            <span>Plate<span class="blue-text">Detect</span></span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="side-nav">
+            <a href="{{ url_for('main') }}" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="#upload-section" class="nav-link">
+                <span>⇧</span> Upload Vehicle
+            </a>
+
+            <a href="{{ url_for('add_vehicle') }}" class="nav-link">
+                <span>＋</span> Vehicle Records
+            </a>
+        </nav>
+
+        <div class="sidebar-label">INFORMATION</div>
+
+        <nav class="side-nav">
+            <a href="{{ url_for('about') }}" class="nav-link">
+                <span>ⓘ</span> About Us
+            </a>
+
+            <a href="{{ url_for('services') }}" class="nav-link">
+                <span>◇</span> Services
+            </a>
+
+            <a href="{{ url_for('features') }}" class="nav-link">
+                <span>✧</span> Features
+            </a>
+
+            <a href="{{ url_for('gallery') }}" class="nav-link">
+                <span>▧</span> Gallery
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="security-icon">🔒</div>
+            <h3>Vehicle Security</h3>
+            <p>Check uploaded vehicle images against your registered records.</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Dashboard</p>
+                <h1>Vehicle Security Dashboard</h1>
+            </div>
+
+            <div class="topbar-right">
+                <span class="system-status">
+                    <span class="status-dot"></span>
+                    System Dashboard
+                </span>
+
+                <div class="profile-avatar">PD</div>
+            </div>
+        </header>
+
+        <section class="welcome-section">
+            <div class="welcome-text">
+                <span class="eyebrow">SMART VEHICLE SECURITY</span>
+
+                <h2>Welcome to <span>PlateDetect</span></h2>
+
+                <p>
+                    Upload a vehicle image, extract its number plate using OCR,
+                    and check whether the plate matches your vehicle database.
+                </p>
+
+                <a href="#upload-section" class="primary-link">
+                    Start Detection <span>→</span>
+                </a>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-glow"></div>
+
+                <img
+                    src="{{ url_for('static', filename='car img.png') }}"
+                    alt="Vehicle security illustration"
+                    onerror="this.style.display='none'; document.getElementById('car-fallback').style.display='flex';">
+
+                <div id="car-fallback" class="car-fallback">
+                    <span>🚘</span>
+                    <p>Vehicle Security</p>
+                </div>
+
+                <div class="floating-tag">
+                    <span class="tag-icon">✓</span>
+                    <div>
+                        <strong>Plate Analysis</strong>
+                        <small>OCR &amp; database lookup</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-icon blue-icon">▧</div>
+                <div>
+                    <p>Detection Tool</p>
+                    <h3>Image Analysis</h3>
+                    <small>Extract visible plate text</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon purple-icon">▤</div>
+                <div>
+                    <p>Vehicle Records</p>
+                    <h3>Database Lookup</h3>
+                    <small>Compare with saved records</small>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon green-icon">✓</div>
+                <div>
+                    <p>Verification</p>
+                    <h3>Record Status</h3>
+                    <small>Review registration information</small>
+                </div>
+            </article>
+        </section>
+
+        <section class="workspace-grid" id="upload-section">
+
+            <div class="panel upload-panel">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">IMAGE PROCESSING</span>
+                        <h2>Upload Vehicle Image</h2>
+                        <p>Select an image to begin plate text extraction.</p>
+                    </div>
+
+                    <span class="heading-icon">⇧</span>
+                </div>
+
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="flash-messages">
+                            {% for message in messages %}
+                                <p>{{ message }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endwith %}
+
+                <form action="{{ url_for('upload') }}"
+                      method="POST"
+                      enctype="multipart/form-data"
+                      id="uploadForm">
+
+                    <label for="vehicleImage"
+                           class="upload-dropzone"
+                           id="dropzone"
+                           tabindex="0"
+                           role="button">
+
+                        <div class="upload-symbol">⇧</div>
+
+                        <h3>Choose a vehicle image</h3>
+
+                        <p>Click here or drag an image from your computer</p>
+
+                        <span class="file-types">
+                            JPG · JPEG · PNG · WEBP
+                        </span>
+                    </label>
+
+                    <input
+                        type="file"
+                        id="vehicleImage"
+                        name="vehicle_image"
+                        accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                        required
+                        hidden>
+
+                    <div class="preview-container"
+                         id="previewContainer"
+                         hidden>
+
+                        <img id="imagePreview"
+                             src=""
+                             alt="Selected vehicle preview">
+
+                        <div class="preview-details">
+                            <strong id="fileName">Selected image</strong>
+                            <span id="fileSize"></span>
+
+                            <button type="button"
+                                    id="removeImage"
+                                    class="remove-btn">
+                                Remove image
+                            </button>
+                        </div>
+                    </div>
+
+                    <p id="uploadError"
+                       role="alert"
+                       style="display:none; color:#ff8b8b; margin-top:12px;">
+                    </p>
+
+                    <button type="submit"
+                            class="detect-button"
+                            id="detectButton">
+
+                        <span>⇧</span>
+                        <span id="buttonText">Upload &amp; Detect</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+                </form>
+            </div>
+
+            <div class="panel result-panel" id="result-section">
+                <div class="panel-heading">
+                    <div>
+                        <span class="section-kicker">ANALYSIS OUTPUT</span>
+                        <h2>Detection Result</h2>
+                        <p>OCR output and database comparison.</p>
+                    </div>
+
+                    <span class="heading-icon">⌕</span>
+                </div>
+
+                {% if result %}
+                    <div class="result-content">
+
+                        <div class="result-status">
+                            <span class="result-status-dot"></span>
+                            Analysis completed
+                        </div>
+
+                        <div class="plate-display">
+                            <span class="plate-label">PLATE / OCR TEXT</span>
+                            <h3>{{ result.plate_number }}</h3>
+                        </div>
+
+                        <div class="result-row">
+                            <span>Owner Name</span>
+                            <strong>{{ result.owner_name }}</strong>
+                        </div>
+
+                        <div class="result-row">
+                            <span>Registration Status</span>
+                            <strong class="status-value">
+                                {{ result.status }}
+                            </strong>
+                        </div>
+
+                        <div class="result-message">
+                            {{ result.message }}
+                        </div>
+
+                        {% if uploaded_image %}
+                            <div class="uploaded-result-image">
+                                <p>Uploaded Vehicle Image</p>
+
+                                <img
+                                    src="{{ url_for('uploaded_file', filename=uploaded_image) }}"
+                                    alt="Uploaded vehicle image">
+                            </div>
+                        {% endif %}
+
+                    </div>
+                {% else %}
+                    <div class="empty-result">
+                        <div class="scan-illustration">
+                            <div class="scan-frame">
+                                <span>⌕</span>
+                                <div class="scan-line"></div>
+                            </div>
+                        </div>
+
+                        <h3>Ready for Analysis</h3>
+
+                        <p>
+                            Your detection result will appear here after
+                            you upload a vehicle image.
+                        </p>
+
+                        <div class="process-steps">
+                            <div class="process-step">
+                                <span>01</span>
+                                <p>Upload image</p>
+                            </div>
+
+                            <div class="process-step">
+                                <span>02</span>
+                                <p>Extract plate text</p>
+                            </div>
+
+                            <div class="process-step">
+                                <span>03</span>
+                                <p>Check database</p>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="bottom-section">
+            <div class="bottom-heading">
+                <div>
+                    <span class="section-kicker">HOW IT WORKS</span>
+                    <h2>Simple Verification Workflow</h2>
+                </div>
+            </div>
+
+            <div class="workflow-grid">
+                <article class="workflow-card">
+                    <div class="workflow-number">01</div>
+                    <h3>Upload Image</h3>
+                    <p>
+                        Choose a clear image of a vehicle with a visible
+                        number plate.
+                    </p>
+                </article>
+
+                <article class="workflow-card">
+                    <div class="workflow-number">02</div>
+                    <h3>Read Plate Text</h3>
+                    <p>
+                        OCR attempts to extract letters and numbers
+                        from the image.
+                    </p>
+                </article>
+
+                <article class="workflow-card">
+                    <div class="workflow-number">03</div>
+                    <h3>Check Records</h3>
+                    <p>
+                        The extracted text is compared with plate numbers
+                        stored in your database.
+                    </p>
+                </article>
+            </div>
+
+            <p class="disclaimer">
+                A database match confirms that a record was found.
+                It does not independently prove that a physical number plate is genuine.
+            </p>
+        </section>
+
+        <footer class="footer">
+            <p>© 2026 PlateDetect · Vehicle Security Project</p>
+            <p>Flask · SQLAlchemy · EasyOCR</p>
+        </footer>
+
+    </main>
+
+    <!-- Upload controls: independent of the existing main.js -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("uploadForm");
+        const input = document.getElementById("vehicleImage");
+        const dropzone = document.getElementById("dropzone");
+        const previewContainer = document.getElementById("previewContainer");
+        const preview = document.getElementById("imagePreview");
+        const fileName = document.getElementById("fileName");
+        const fileSize = document.getElementById("fileSize");
+        const removeButton = document.getElementById("removeImage");
+        const detectButton = document.getElementById("detectButton");
+        const buttonText = document.getElementById("buttonText");
+        const uploadError = document.getElementById("uploadError");
+
+        let previewUrl = null;
+
+        function showError(message) {
+            uploadError.textContent = message;
+            uploadError.style.display = "block";
+        }
+
+        function clearError() {
+            uploadError.textContent = "";
+            uploadError.style.display = "none";
+        }
+
+        function clearPreviewUrl() {
+            if (previewUrl) {
+                URL.revokeObjectURL(previewUrl);
+                previewUrl = null;
+            }
+        }
+
+        function resetSelectedImage() {
+            input.value = "";
+            clearPreviewUrl();
+
+            preview.removeAttribute("src");
+            previewContainer.hidden = true;
+            dropzone.style.display = "";
+            fileName.textContent = "Selected image";
+            fileSize.textContent = "";
+            detectButton.disabled = false;
+            buttonText.textContent = "Upload & Detect";
+            clearError();
+        }
+
+        function displaySelectedImage(file) {
+            clearError();
+
+            if (!file) {
+                return;
+            }
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                resetSelectedImage();
+                showError("Choose a JPG, JPEG, PNG, or WEBP image.");
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                resetSelectedImage();
+                showError("The image must be 5 MB or smaller.");
+                return;
+            }
+
+            clearPreviewUrl();
+            previewUrl = URL.createObjectURL(file);
+
+            preview.src = previewUrl;
+            fileName.textContent = file.name;
+            fileSize.textContent = (file.size / (1024 * 1024)).toFixed(2) + " MB";
+
+            previewContainer.hidden = false;
+            dropzone.style.display = "none";
+            detectButton.disabled = false;
+            buttonText.textContent = "Upload & Detect";
+        }
+
+        // The label opens the file picker. Keyboard users can open it too.
+        dropzone.addEventListener("keydown", function (event) {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                input.click();
+            }
+        });
+
+        // Allow the same image to be selected again after choosing it.
+        input.addEventListener("click", function () {
+            clearError();
+        });
+
+        input.addEventListener("change", function () {
+            if (input.files && input.files.length > 0) {
+                displaySelectedImage(input.files[0]);
+            }
+        });
+
+        removeButton.addEventListener("click", function () {
+            resetSelectedImage();
+        });
+
+        // Drag and drop support.
+        ["dragenter", "dragover"].forEach(function (eventName) {
+            dropzone.addEventListener(eventName, function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                dropzone.classList.add("drag-over");
+            });
+        });
+
+        ["dragleave", "drop"].forEach(function (eventName) {
+            dropzone.addEventListener(eventName, function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                dropzone.classList.remove("drag-over");
+            });
+        });
+
+        dropzone.addEventListener("drop", function (event) {
+            const files = event.dataTransfer.files;
+
+            if (!files || files.length === 0) {
+                return;
+            }
+
+            const transfer = new DataTransfer();
+            transfer.items.add(files[0]);
+            input.files = transfer.files;
+
+            displaySelectedImage(files[0]);
+        });
+
+        form.addEventListener("submit", function (event) {
+            clearError();
+
+            if (!input.files || input.files.length === 0) {
+                event.preventDefault();
+                showError("Please choose a vehicle image before uploading.");
+                return;
+            }
+
+            if (input.files[0].size > 5 * 1024 * 1024) {
+                event.preventDefault();
+                showError("The image must be 5 MB or smaller.");
+                return;
+            }
+
+            detectButton.disabled = true;
+            buttonText.textContent = "Processing image...";
+        });
+
+        // If the browser restores the page from history, reset the button.
+        window.addEventListener("pageshow", function () {
+            detectButton.disabled = false;
+
+            if (input.files && input.files.length > 0) {
+                buttonText.textContent = "Upload & Detect";
+            } else {
+                buttonText.textContent = "Upload & Detect";
+            }
+        });
+    });
+    </script>
+
+</body>
+</html>

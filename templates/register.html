@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlateDetect - Register</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/login-page.css') }}">
+</head>
+<body>
+    <h1>Create PlateDetect Account</h1>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('register') }}">
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password (at least 8 characters)</label>
+        <input type="password" name="password"
+               minlength="8" required>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already registered?
+        <a href="{{ url_for('login') }}">Login</a>
+    </p>
+</body>
+</html>

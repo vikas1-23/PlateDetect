@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlateDetect - Upload History</title>
+</head>
+<body>
+
+    <h1>Vehicle Image Upload History</h1>
+
+    <p>
+        <a href="{{ url_for('main') }}">Back to Main Page</a>
+    </p>
+
+    {% if records %}
+        <table border="1" cellpadding="8">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Image</th>
+                    <th>Status</th>
+                    <th>Plate Number</th>
+                    <th>Result</th>
+                    <th>Uploaded At</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                    <tr>
+                        <td>{{ record.id }}</td>
+
+                        <td>
+                            <a href="{{ url_for(
+                                'uploaded_image',
+                                filename=record.image_filename
+                            ) }}">
+                                View Image
+                            </a>
+                        </td>
+
+                        <td>{{ record.status }}</td>
+
+                        <td>
+                            {{ record.plate_number or "Not detected" }}
+                        </td>
+
+                        <td>{{ record.result }}</td>
+
+                        <td>{{ record.created_at }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No uploaded images yet.</p>
+    {% endif %}
+
+</body>
+</html>

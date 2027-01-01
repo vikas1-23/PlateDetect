@@ -1,0 +1,131 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PlateDetect - Features</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Features CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='features.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Plate<b>Detect</b></span>
+        </div>
+
+        
+    </header>
+
+    <!-- Features Section -->
+    <section class="features">
+
+        <h1>ADVANCED PLATE <span>ANALYSIS FEATURES</span></h1>
+
+        <div class="feature-grid">
+
+            <!-- BOX 1 -->
+            <div class="feature-box">
+
+                <div class="content">
+                    <h2>AI TAMPER &amp; FRAUD<br>DETECTION</h2>
+
+                    <p>
+                        Image analysis can help identify possible physical
+                        plate alterations, cover-ups, paint changes,
+                        and suspicious modifications.
+                    </p>
+                </div>
+
+                <div class="image-area">
+                    <img
+                        src="{{ url_for('static', filename='fraud detection.png') }}"
+                        alt="Number plate fraud detection">
+                </div>
+
+            </div>
+
+            <!-- BOX 2 -->
+            <div class="feature-box">
+
+                <div class="content">
+                    <h2>OCR FONT ANOMALY<br>VERIFICATION</h2>
+
+                    <p>
+                        Optical Character Recognition (OCR) reads number
+                        plate characters and helps examine character
+                        shapes, spacing, and thickness.
+                    </p>
+                </div>
+
+                <div class="image-area">
+                    <img
+                        src="{{ url_for('static', filename='ocr detection.png') }}"
+                        alt="OCR number plate character analysis">
+                </div>
+
+            </div>
+
+            <!-- BOX 3 -->
+            <div class="feature-box">
+
+                <div class="content">
+                    <h2>DATABASE<br>CROSS-CHECKING</h2>
+
+                    <p>
+                        Where authorized registration data is available,
+                        plate details can be compared to help identify
+                        possible mismatches in vehicle information.
+                    </p>
+                </div>
+
+                <div class="image-area">
+                    <img
+                        src="{{ url_for('static', filename='Database storeage.png') }}"
+                        alt="Vehicle registration database">
+                </div>
+
+            </div>
+
+            <!-- BOX 4 -->
+            <div class="feature-box">
+
+                <div class="content">
+                    <h2>INSTANT ALERT<br>NOTIFICATIONS</h2>
+
+                    <p>
+                        A connected system can display alerts when
+                        suspicious number plate details are detected.
+                        Email or SMS alerts require additional setup.
+                    </p>
+                </div>
+
+                <div class="image-area">
+                    <img
+                        src="{{ url_for('static', filename='alert.png') }}"
+                        alt="Number plate detection alert">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</body>
+</html>
+ 
